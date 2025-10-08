@@ -1,0 +1,33 @@
+[08-Oct-2025 10:52:01 UTC] Daraja API Debug - Environment: sandbox
+[08-Oct-2025 10:52:01 UTC] Daraja API Debug - URL: https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials
+[08-Oct-2025 10:52:01 UTC] Daraja API Debug - Consumer Key: G5v7RhkRJeOiGL7klWJNgzstGaKs9Qy2
+[08-Oct-2025 10:52:01 UTC] Daraja API Debug - Consumer Secret: viM8...
+[08-Oct-2025 10:52:11 UTC] Daraja API Response - HTTP Code: 0
+[08-Oct-2025 10:52:11 UTC] Daraja API Response - Body: 
+[08-Oct-2025 10:52:11 UTC] Daraja API cURL Error: Connection timed out after 10002 milliseconds
+[08-Oct-2025 10:52:11 UTC] Daraja API Access Token Error - HTTP Code: 0, Response: 
+[08-Oct-2025 10:52:57 UTC] Daraja API Debug - Environment: sandbox
+[08-Oct-2025 10:52:57 UTC] Daraja API Debug - URL: https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials
+[08-Oct-2025 10:52:57 UTC] Daraja API Debug - Consumer Key: G5v7RhkRJeOiGL7klWJNgzstGaKs9Qy2
+[08-Oct-2025 10:52:57 UTC] Daraja API Debug - Consumer Secret: viM8...
+[08-Oct-2025 10:53:07 UTC] Daraja API Response - HTTP Code: 0
+[08-Oct-2025 10:53:07 UTC] Daraja API Response - Body: 
+[08-Oct-2025 10:53:07 UTC] Daraja API cURL Error: Connection timed out after 10012 milliseconds
+[08-Oct-2025 10:53:07 UTC] Daraja API Access Token Error - HTTP Code: 0, Response: 
+[08-Oct-2025 10:56:46 UTC] Daraja API Debug - Environment: sandbox
+[08-Oct-2025 10:56:46 UTC] Daraja API Debug - URL: https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials
+[08-Oct-2025 10:56:46 UTC] Daraja API Debug - Consumer Key: G5v7RhkRJeOiGL7klWJNgzstGaKs9Qy2
+[08-Oct-2025 10:56:46 UTC] Daraja API Debug - Consumer Secret: viM8...
+[08-Oct-2025 10:56:56 UTC] Daraja API Response - HTTP Code: 0
+[08-Oct-2025 10:56:56 UTC] Daraja API Response - Body: 
+[08-Oct-2025 10:56:56 UTC] Daraja API cURL Error: Connection timed out after 10001 milliseconds
+[08-Oct-2025 10:56:56 UTC] Daraja API Access Token Error - HTTP Code: 0, Response: 
+[08-Oct-2025 11:39:54 UTC] Daraja API Debug - Environment: sandbox
+[08-Oct-2025 11:39:54 UTC] Daraja API Debug - URL: https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials
+[08-Oct-2025 11:39:54 UTC] Daraja API Debug - Consumer Key: G5v7RhkRJeOiGL7klWJNgzstGaKs9Qy2
+[08-Oct-2025 11:39:54 UTC] Daraja API Debug - Consumer Secret: viM8...
+[08-Oct-2025 11:40:04 UTC] Daraja API Response - HTTP Code: 0
+[08-Oct-2025 11:40:04 UTC] Daraja API Response - Body: 
+[08-Oct-2025 11:40:04 UTC] Daraja API cURL Error: Connection timed out after 10001 milliseconds
+[08-Oct-2025 11:40:04 UTC] Daraja API - Network connectivity issue detected
+[08-Oct-2025 11:40:40 UTC] [PURCHASE_ACTION] SUCCESS: User 2 requested plan Silver Miner Pro (ID: 6). Price: 3000. Method: mpesa_manual. Ref: DFSRH6FRGH. PurchasedTicketID: 39. CoinEndDate: 2025-10-28 11:40:40

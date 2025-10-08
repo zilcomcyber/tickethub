@@ -1,0 +1,1714 @@
+
+/* General Styles */
+:root {
+    --primary-color: #1A237E; /* Dark Blue */
+    --primary-color-rgb: 26, 35, 126; /* RGB for primary color */
+    --secondary-color: #f4f6f8; /* Lighter gray for page backgrounds */
+    --accent-color-green: #4CAF50; /* Green */
+    --accent-color-yellow: #FFC107; /* Yellow */
+    --text-light: #FFFFFF;
+    --text-dark: #343a40;
+    --text-muted: #6c757d;
+    --text-muted-light: rgba(255, 255, 255, 0.8);
+    --card-bg-light: #FFFFFF;
+    --border-color-light: #e0e0e0;
+    --primary-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --popup-error-bg: rgba(248, 215, 218, 0.95);
+    --popup-error-border: #f5c6cb;
+    --popup-error-text: #721c24;
+    --popup-success-bg: rgba(212, 237, 218, 0.95);
+    --popup-success-border: #c3e6cb;
+    --popup-success-text: #155724;
+    --popup-warning-bg: rgba(255, 243, 205, 0.95);
+    --popup-warning-border: #ffeeba;
+    --popup-warning-text: #856404;
+
+    --welcome-popup-bg: rgba(212, 237, 218, 0.9);
+    --welcome-popup-border: #b1dfbb;
+    --welcome-popup-text: #0f5132;
+
+    --color-bronze: #A0522D; /* Sienna for Bronze plans */
+    --color-silver: #C0C0C0; /* Silver */
+    --color-platinum: #4E4E5A; /* Darker grey for platinum */
+    --color-gold: var(--accent-color-yellow); /* Gold is accent yellow */
+
+    --color-starter: #4fc3f7; /* Light Blue for Starter */
+    --color-elite: #ab47bc; /* Purple for Elite */
+    --color-managed: #26a69a; /* Teal for Managed */
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--primary-font);
+    background-color: var(--secondary-color);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+body > .main-wrapper,
+body > main {
+    flex: 1 0 auto;
+}
+
+.site-footer {
+     flex-shrink: 0;
+     width: 100%;
+}
+
+
+body.homepage {
+    background-color: var(--card-bg-light);
+}
+
+.container {
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+.container-fluid {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem; /* Reduced default space */
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.section-title-alt { /* For category titles on tickets page */
+    font-size: 1.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent-color-yellow);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+
+/* Header */
+.site-header {
+    padding: 1rem 0;
+    width: 100%;
+    z-index: 1030;
+}
+.site-header.homepage-header {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding-bottom: 0; /* Removed for smoother hero transition */
+}
+
+.homepage-header .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.2);
+    margin-left: auto; /* Pushes toggler to the right if logo is taking space */
+}
+.homepage-header .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+.homepage-header .navbar-collapse {
+    background-color: var(--primary-color); /* Ensure dropdown also has this bg on mobile */
+}
+.homepage-header .navbar-nav .nav-link {
+    color: var(--text-muted-light);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+}
+.homepage-header .navbar-nav .nav-link:hover {
+    color: var(--text-light);
+}
+.homepage-header .navbar-nav .btn.btn-primary-nav {
+    background-color: var(--accent-color-yellow);
+    color: var(--primary-color);
+    border: 2px solid var(--accent-color-yellow);
+    padding: 0.5rem 1rem;
+    border-radius: 0.3rem;
+    font-weight: 500;
+    display: inline-block;
+    text-align: center;
+}
+.homepage-header .navbar-nav .btn.btn-primary-nav:hover {
+    background-color: #e6ac00; /* Darker yellow */
+    border-color: #e6ac00;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo-link, .navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    margin-right: auto; /* Pushes nav items to the right */
+}
+.logo-link:hover, .navbar-brand:hover {
+    text-decoration: none;
+}
+
+.site-header.homepage-header .logo-link,
+.site-header.homepage-header .navbar-brand {
+    color: var(--text-light);
+    font-size: 1.5rem;
+}
+.navbar-brand .app-name-header {
+    color: var(--primary-color);
+}
+.site-header.homepage-header .app-name-header {
+    color: var(--text-light);
+}
+
+
+.logo-e-container {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 0.5rem;
+}
+
+.logo-e-circle {
+    background-color: var(--accent-color-yellow);
+    color: var(--primary-color);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+
+/* Regular Navbar (Non-Homepage) */
+.navbar:not(.homepage-header) {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    background-color: #fff !important;
+}
+.navbar:not(.homepage-header) .navbar-brand .logo-e-circle {
+    margin-right: 0.5rem;
+}
+.navbar:not(.homepage-header) .nav-link {
+    font-weight: 500;
+    color: #495057;
+}
+.navbar:not(.homepage-header) .nav-link:hover, .navbar:not(.homepage-header) .nav-link.active {
+    color: var(--primary-color);
+}
+.navbar:not(.homepage-header) .btn-primary {
+    background-color: var(--accent-color-green);
+    border-color: var(--accent-color-green);
+}
+.navbar:not(.homepage-header) .btn-primary:hover {
+    background-color: #388E3C;
+    border-color: #388E3C;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-brand {
+        margin-left: 15px !important;
+    }
+    .navbar:not(.homepage-header) .navbar-toggler {
+        margin-left: auto;
+    }
+    .navbar-collapse {
+        padding: 0.5rem 1rem; /* Padding for collapsed menu items */
+        width: 100%; /* Full width dropdown on mobile */
+        text-align: left;
+    }
+    .navbar-nav {
+         width: 100%;
+         align-items: flex-start !important;
+    }
+    .navbar-nav .nav-item {
+         margin-bottom: 0.5rem;
+    }
+     .navbar:not(.homepage-header) .navbar-nav {
+         align-items: flex-start !important;
+     }
+     .navbar-nav .dropdown-menu {
+         position: static !important;
+         float: none !important;
+         width: auto !important;
+         margin-top: 0 !important;
+         background-color: transparent !important;
+         border: 0 !important;
+         box-shadow: none !important;
+     }
+     .navbar-nav .dropdown-item {
+         padding-left: 1rem;
+     }
+     .navbar-nav .ml-auto {
+          margin-left: 0 !important;
+     }
+}
+
+/* Hero Section */
+.hero {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 2rem 15px; /* Reduced padding */
+    width: 100%;
+    text-align: left;
+}
+.hero .container {
+    text-align: left;
+}
+.hero h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+.hero h2 .text-yellow {
+    color: var(--accent-color-yellow);
+}
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-muted-light);
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+}
+.hero .buttons .btn {
+    margin-right: 1rem;
+    margin-bottom: 0.5rem;
+    margin-left: 0;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+.hero .buttons .btn.browse-tickets {
+    background-color: var(--accent-color-yellow);
+    color: var(--primary-color);
+    border: 2px solid var(--accent-color-yellow);
+}
+.hero .buttons .btn.browse-tickets:hover {
+    background-color: #e6ac00;
+    border-color: #e6ac00;
+}
+.hero .buttons .btn.join-now {
+    background-color: var(--text-light);
+    color: var(--primary-color);
+    border: 2px solid var(--text-light);
+}
+.hero .buttons .btn.join-now:hover {
+    background-color: #f0f0f0;
+    border-color: #f0f0f0;
+}
+
+
+/* How It Works Section */
+.how-it-works {
+    padding: 1rem 15px; /* Reduced padding */
+    background-color: var(--card-bg-light);
+}
+.how-it-works .section-title {
+    margin-bottom: 0.75rem;
+}
+.how-it-works .section-subtitle {
+    margin-bottom: 1.5rem;
+}
+
+.step-card {
+    border: 1px solid var(--border-color-light);
+    border-radius: 0.75rem;
+    background-color: var(--card-bg-light);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    padding: 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+}
+.step-card .card-body {
+    padding: 1rem 0.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+}
+.step-number-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--accent-color-yellow);
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.step-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+}
+.step-description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+
+/* Tickets Section & Ticket Cards (Homepage & tickets.php) - Now for Mining Plans */
+.tickets-section {
+    padding: 0.5rem 15px; /* Reduced padding further */
+    background-color: var(--secondary-color);
+}
+.ticket-cards.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+.plan-category-section {
+    margin-bottom: 2.5rem; /* Space between categories */
+}
+
+/* Common Card Style for Plans */
+.ticket-card-homepage, .ticket-card-page {
+    background-color: var(--card-bg-light);
+    border: 1px solid var(--border-color-light); /* Subtle border */
+    border-radius: 0.75rem; /* Softer radius */
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08); /* Softer shadow */
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.ticket-card-homepage:hover, .ticket-card-page:hover {
+    transform: translateY(-6px); /* Slightly more lift */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12); /* Enhanced shadow on hover */
+}
+
+/* Card Header Base */
+.ticket-card-header {
+    padding: 1.25rem 1.5rem; /* Increased padding for better spacing */
+    border-bottom: 1px solid var(--border-color-light); /* Separator */
+}
+
+/* Plan-Specific Header Colors & Styles */
+.ticket-card-header.plan-gold { background-color: var(--color-gold); color: var(--primary-color); }
+.ticket-card-header.plan-gold .ticket-title, .ticket-card-header.plan-gold .ticket-description-preview { color: var(--primary-color) !important; }
+.ticket-card-header.plan-gold .ticket-tag { background-color: rgba(26, 35, 126, 0.15); color: var(--primary-color); border: 1px solid rgba(26, 35, 126, 0.3); }
+
+.ticket-card-header.plan-silver { background-color: var(--color-silver); color: var(--text-dark); }
+.ticket-card-header.plan-silver .ticket-title, .ticket-card-header.plan-silver .ticket-description-preview { color: var(--text-dark) !important; }
+.ticket-card-header.plan-silver .ticket-tag { background-color: #A9A9A9; color: var(--text-dark); border: 1px solid #999; }
+
+.ticket-card-header.plan-bronze { background-color: var(--color-bronze); color: var(--text-light); }
+.ticket-card-header.plan-bronze .ticket-title, .ticket-card-header.plan-bronze .ticket-description-preview { color: var(--text-light) !important; }
+.ticket-card-header.plan-bronze .ticket-tag { background-color: #804A20; color: var(--text-light); border: 1px solid #704010; }
+
+.ticket-card-header.plan-platinum { background-color: var(--color-platinum); color: var(--text-light); }
+.ticket-card-header.plan-platinum .ticket-title, .ticket-card-header.plan-platinum .ticket-description-preview { color: var(--text-light) !important; }
+.ticket-card-header.plan-platinum .ticket-tag { background-color: #38383E; color: var(--text-light); border: 1px solid #28282E;}
+
+.ticket-card-page.plan-starter-card .ticket-card-header { background: linear-gradient(135deg, var(--color-starter), #29b6f6); color: var(--text-light); }
+.ticket-card-page.plan-starter-card .ticket-title,
+.ticket-card-page.plan-starter-card .ticket-description-preview { color: var(--text-light) !important; }
+.ticket-card-page.plan-starter-card .ticket-tag { background-color: rgba(0,0,0,0.15); color: var(--text-light); border: 1px solid rgba(0,0,0,0.2); }
+
+.ticket-card-page.plan-elite-card .ticket-card-header { background: linear-gradient(135deg, var(--color-elite), #8e24aa); color: var(--text-light); }
+.ticket-card-page.plan-elite-card .ticket-title,
+.ticket-card-page.plan-elite-card .ticket-description-preview { color: var(--text-light) !important; }
+.ticket-card-page.plan-elite-card .ticket-tag { background-color: rgba(255,255,255,0.2); color: var(--text-light); border: 1px solid rgba(255,255,255,0.3); }
+
+.ticket-card-page.plan-managed-card { border: 2px solid var(--color-managed); }
+.ticket-card-page.plan-managed-card .ticket-card-header { background: linear-gradient(135deg, var(--color-managed), #00897b); color: var(--text-light); border-bottom: 3px solid var(--accent-color-yellow); }
+.ticket-card-page.plan-managed-card .ticket-title { font-size: 1.7rem; color: var(--text-light) !important; } /* Larger title for managed */
+.ticket-card-page.plan-managed-card .ticket-description-preview { color: var(--text-light) !important; font-size: 0.9rem; }
+.ticket-card-page.plan-managed-card .ticket-tag { background-color: var(--accent-color-yellow); color: var(--primary-color); font-weight: bold; }
+
+.ticket-card-page.plan-default-card .ticket-card-header { background-color: var(--primary-color); color: var(--text-light); }
+.ticket-card-page.plan-default-card .ticket-title,
+.ticket-card-page.plan-default-card .ticket-description-preview { color: var(--text-light) !important; }
+.ticket-card-page.plan-default-card .ticket-tag { background-color: rgba(255,255,255,0.2); color: var(--text-light); border: 1px solid rgba(255,255,255,0.3); }
+
+
+.ticket-name-tag-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Align items to top */
+    margin-bottom: 0.5rem;
+}
+.ticket-title {
+    font-size: 1.5rem; /* Slightly larger title */
+    font-weight: 700; /* Bolder title */
+    margin: 0;
+    line-height: 1.2;
+}
+.ticket-tag {
+    display: inline-block;
+    padding: 0.3rem 0.8rem; /* Slightly larger padding */
+    border-radius: 5px; /* Less rounded for a modern badge feel */
+    font-size: 0.7rem; /* Smaller tag text */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+.ticket-description-preview {
+    font-size: 0.88rem; /* Clearer description */
+    margin-bottom: 0;
+    opacity: 0.85;
+    line-height: 1.4;
+}
+/* Card Content */
+.ticket-card-content {
+    padding: 1.5rem; /* More padding for content */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.ticket-price-display {
+    text-align: center;
+    margin-bottom: 0.75rem; /* More space after price */
+}
+.ticket-price-display span {
+    font-size: 2.2rem; /* Larger price */
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.ticket-features {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1rem 0; /* Adjust margins */
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    flex-grow: 1;
+}
+.ticket-features li {
+    margin-bottom: 0.5rem; /* More space between features */
+    display: flex;
+    align-items: flex-start;
+}
+.ticket-features .check-icon {
+    color: var(--accent-color-green);
+    margin-right: 0.6rem;
+    flex-shrink: 0;
+    margin-top: 0.2em; /* Fine-tune vertical alignment */
+    width: 18px;
+    height: 18px;
+}
+/* Card Footer */
+.ticket-card-footer {
+    padding: 1rem 1.5rem 1.5rem 1.5rem; /* Increased padding for footer */
+    margin-top: auto;
+    background-color: transparent;
+    border-top: none;
+}
+/* Common Button Style for Rent/Buy */
+.btn-buy-ticket, .btn-purchase-modal {
+    background-color: var(--primary-color); /* Match primary button style */
+    color: var(--text-light);
+    border: none;
+    padding: 0.75rem 1.5rem; /* Larger button */
+    border-radius: 0.3rem;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    font-weight: 500;
+    width: 100%;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    font-size: 0.95rem;
+}
+.btn-buy-ticket:hover, .btn-purchase-modal:hover {
+    background-color: #10185E; /* Darker primary */
+    transform: scale(1.02);
+}
+/* View All Button */
+.tickets-section .view-all-tickets-btn.btn.primary {
+    background-color: var(--accent-color-yellow);
+    color: var(--primary-color);
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--accent-color-yellow);
+    font-weight: 500;
+}
+.tickets-section .view-all-tickets-btn.btn.primary:hover {
+    background-color: #e6ac00;
+    border-color: #e6ac00;
+}
+
+
+/* Benefits Section */
+.benefits {
+    padding: 1.5rem 15px; /* Consistent padding */
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    width: 100%;
+    margin-bottom: 1.5rem; /* Space after benefits section */
+}
+.benefits .container {
+    text-align: center;
+}
+.benefits .section-title {
+    color: var(--text-light);
+}
+.benefits .section-subtitle {
+    color: var(--text-muted-light);
+    margin-bottom: 2rem;
+}
+.benefit-card {
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 1.5rem; /* Consistent padding */
+    border-radius: 0.75rem;
+    text-align: left;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.benefit-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+.benefit-card h3 {
+    margin-bottom: 0.75rem; /* Space after title */
+    font-size: 1.25rem; /* Slightly larger title */
+    color: var(--accent-color-yellow);
+    font-weight: bold;
+}
+.benefit-card p {
+    font-size: 0.95rem; /* Clearer text */
+    color: var(--text-light);
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+
+/* CTA Section */
+.cta {
+    padding: 2rem 0;
+    background-color: var(--secondary-color);
+    width: 100%;
+    margin-top: 1rem;
+}
+.cta-content-box {
+    background-color: var(--accent-color-yellow);
+    color: var(--primary-color);
+    padding: 2.5rem; /* Increased padding */
+    border-radius: 15px; /* More pronounced radius */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: calc(100% - 40px); /* Default max width with 20px margin each side */
+    margin-left: 20px;
+    margin-right: 20px;
+}
+@media (min-width: 992px) {
+    .cta-content-box {
+        max-width: calc(100% - 60px); /* 30px margin on each side for large screens */
+        margin-left: 30px;
+        margin-right: 30px;
+    }
+}
+@media (max-width: 576px) {
+    .cta-content-box {
+        padding: 1.5rem;
+         margin-left: 10px;
+        margin-right: 10px;
+    }
+    .cta .buttons .btn {
+        width: 80%;
+        margin: 0.5rem auto;
+        display: block;
+    }
+}
+
+.cta .cta-content-box .section-title {
+    color: var(--primary-color);
+}
+.cta .cta-content-box .section-subtitle {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+.cta .buttons .btn {
+    margin: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    font-weight: 500;
+    border: 2px solid transparent;
+}
+.cta .buttons .btn.btn-cta-create-account {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+}
+.cta .buttons .btn.btn-cta-create-account:hover {
+    background-color: #10185E;
+    border-color: #0D134D;
+}
+.cta .buttons .btn.btn-cta-browse-tickets {
+    background-color: var(--text-light);
+    color: var(--primary-color);
+    border-color: var(--text-light);
+}
+.cta .buttons .btn.btn-cta-browse-tickets:hover {
+    background-color: #f0f0f0;
+    border-color: #f0f0f0;
+}
+
+
+/* Footer */
+.site-footer {
+    padding: 2.5rem 15px; /* Increased padding */
+    background-color: var(--primary-color);
+    color: var(--text-muted-light);
+    width: 100%;
+    margin-top: auto;
+}
+.footer-content {
+    text-align: left;
+}
+.footer-columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between; /* Distribute columns more evenly */
+    margin-bottom: 1.5rem;
+}
+.footer-column {
+    margin-bottom: 1.5rem; /* Increased margin */
+    padding: 0 15px; /* More horizontal padding */
+}
+
+.footer-column.footer-branding-col { flex: 1 1 100%; max-width: 100%; }
+.footer-column.footer-links-col,
+.footer-column.footer-about-col,
+.footer-column.footer-contact-col { flex: 1 1 100%; max-width: 100%; }
+
+@media (min-width: 768px) {
+    .footer-column.footer-branding-col { flex: 0 0 30%; max-width: 30%; margin-bottom: 0; }
+    .footer-column.footer-links-col { flex: 1 1 auto; max-width: 23%; }
+    .footer-column.footer-about-col { flex: 1 1 auto; max-width: 23%; }
+    .footer-column.footer-contact-col { flex: 1 1 auto; max-width: 23%; }
+}
+@media (max-width: 767.98px) {
+    .footer-column.footer-branding-col { order: 1; text-align: center; flex-basis: 100%; max-width: 100%; margin-bottom: 1.5rem;}
+    .footer-column.footer-branding-col .footer-logo-link { justify-content: center; }
+    .footer-column.footer-links-col { order: 2; flex-basis: 50%; max-width: calc(50% - 10px); text-align: center; margin-bottom: 1rem;}
+    .footer-column.footer-about-col { order: 3; flex-basis: 50%; max-width: calc(50% - 10px); text-align: center; margin-bottom: 1rem;}
+    .footer-column.footer-contact-col { order: 4; flex-basis: 100%; max-width: 100%; text-align: center; margin-top: 1rem; }
+    .footer-social-links { order: 5; text-align: center; }
+    .footer-copyright { order: 6; text-align: center; }
+}
+
+.footer-branding {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+.footer-logo-link {
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+}
+.footer-logo-link:hover {
+    color: var(--accent-color-yellow);
+}
+.footer-logo-link .logo-e-circle {
+    background-color: var(--accent-color-yellow);
+    color: var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.8rem;
+    margin-right: 0.5rem;
+}
+.footer-app-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.footer-tagline {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    max-width: 100%;
+}
+
+.footer-column h4 {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-column ul li {
+    margin-bottom: 0.5rem;
+}
+.footer-column ul li a, .footer-column p {
+    color: var(--text-muted-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.footer-column ul li a:hover {
+    color: var(--text-light);
+    text-decoration: underline;
+}
+.footer-column p .fas, .footer-column p .fab {
+    margin-right: 0.5rem;
+}
+.footer-social-links {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+.footer-social-links a {
+    color: var(--text-muted-light);
+    text-decoration: none;
+    margin-right: 1rem;
+    margin-left: 0;
+}
+.footer-social-links a:last-child {
+    margin-right: 0;
+}
+.footer-social-links a:hover {
+    color: var(--text-light);
+}
+.footer-social-links .fab {
+    margin-right: 0.3rem;
+}
+.footer-copyright {
+    font-size: 0.85rem;
+    color: var(--text-muted-light);
+}
+
+/* Overrides for Bootstrap components on general pages if needed */
+.card {
+    border: 1px solid var(--border-color-light);
+    border-radius: 0.75rem;
+    background-color: var(--card-bg-light);
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,.075);
+}
+.card-header:not(.ticket-card-header) {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid var(--border-color-light);
+    font-weight: 600;
+    padding: 0.75rem 1.25rem;
+}
+.btn {
+    border-radius: 0.3rem;
+    padding: 0.6rem 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-light);
+}
+.btn-primary:hover {
+    background-color: #10185E;
+    border-color: #0D134D;
+}
+.btn-success {
+    background-color: var(--accent-color-green);
+    border-color: var(--accent-color-green);
+    color: var(--text-light);
+}
+.btn-success:hover {
+    background-color: #388E3C;
+    border-color: #388E3C;
+}
+
+/* Auth form specific styling */
+.auth-form-container {
+    max-width: 450px;
+    margin: 2rem auto;
+    background-color: var(--card-bg-light);
+    padding: 2rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,.1);
+    border-top: 5px solid var(--primary-color);
+}
+.auth-form-container h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+    .hero h2 { font-size: 2.2rem; }
+    .hero p { font-size: 1.1rem; }
+    .site-header.homepage-header .navbar-nav {
+        width: 100%;
+        text-align: left;
+        padding-top: 0.5rem;
+    }
+    .site-header.homepage-header .navbar-nav .nav-item {
+        margin-bottom: 0.5rem;
+    }
+    .site-header.homepage-header .navbar-nav .nav-item:last-child {
+        margin-bottom: 0;
+    }
+    .benefit-card {
+        margin-bottom: 1.5rem; /* Increased space for benefit cards on mobile */
+        background-color: rgba(255, 235, 59, 0.1); /* More yellowish transparent */
+    }
+
+    .main-content {
+        padding-left: 15px;
+    }
+    .main-content > .container, .main-content > .container-fluid {
+         padding-left: 15px;
+         padding-right: 15px;
+    }
+}
+
+
+@media (max-width: 767.98px) {
+    .hero { padding: 2rem 15px; }
+    .hero h2 { font-size: 2rem; }
+    .hero p { font-size: 1rem; }
+
+    .tickets-section .col-md-6.featured-ticket-col,
+    .tickets-section .col-md-6.ticket-page-col {
+        flex: 0 0 100%; /* Make cards full width on small screens */
+        max-width: 100%;
+    }
+     .featured-ticket-col, .ticket-page-col {
+        padding-left: 7.5px;
+        padding-right: 7.5px;
+    }
+
+    #ticketsPageContainer .section-title {
+        font-size: 2.0rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero h2 { font-size: 1.8rem; }
+    .hero p { font-size: 0.95rem; }
+    .hero .buttons .btn { width: 100%; margin: 0.5rem 0; display: block; }
+    .hero .container { text-align: left; }
+
+    .tickets-section .col-sm-12.featured-ticket-col,
+    .tickets-section .col-sm-12.ticket-page-col {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+    #ticketsPageContainer .section-title {
+        font-size: 1.8rem;
+    }
+     .admin-body .navbar-brand, body:not(.homepage):not(.auth-page) .navbar-brand {
+         margin-left: 15px !important;
+     }
+      .main-content > .container, .main-content > .container-fluid {
+         padding-left: 10px;
+         padding-right: 10px;
+     }
+}
+
+/* Session Message Styling (Bootstrap Alerts) */
+.fixed-top-message-container {
+    position: fixed;
+    top: 70px; /* Adjusted from 60px to account for navbar height */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1055; /* Ensure it's above most other content, including modals */
+    width: auto;
+    max-width: 90%; /* Limit width on larger screens */
+    min-width: 300px; /* Ensure it's readable on small screens */
+}
+.fixed-top-message-container .alert {
+    margin-bottom: 0.5rem; /* Space between multiple alerts */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    padding: 0.75rem 1.25rem; /* Standard Bootstrap alert padding */
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+}
+
+
+/* General Utility Classes */
+.opacity-70 { opacity: 0.7; }
+.opacity-75 { opacity: 0.75; }
+.bg-success-light { background-color: #e6ffed; }
+.bg-danger-light { background-color: #ffebee; }
+.bg-info-light { background-color: #e7f3fe; }
+.bg-warning-light { background-color: #fff8e1; }
+.bg-light-subtle { background-color: #f8f9fa; }
+
+/* Admin page specific styling */
+.admin-body .navbar {
+    border-bottom: 3px solid var(--primary-color);
+}
+
+/* Dashboard cards specific adjustments */
+.dashboard-card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+}
+.dashboard-card .card-title {
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem !important;
+}
+.dashboard-card .display-4 {
+    font-size: 2.0rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+}
+.dashboard-card .btn-sm {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+}
+.dashboard-card .input-group {
+    margin-bottom: 0.5rem;
+}
+.dashboard-card .input-group .form-control-sm {
+    font-size: 0.85rem;
+    height: calc(1.5em + 0.7rem + 2px);
+}
+.dashboard-card .copy-btn {
+    padding: 0.35rem 0.6rem;
+}
+.dashboard-card .copy-btn .fa-copy, .dashboard-card .copy-btn .fa-check {
+    font-size: 1em;
+}
+.dashboard-card.border-warning .card-title { color: var(--popup-warning-text); }
+.dashboard-card.border-warning .display-4 { color: var(--popup-warning-text); }
+.dashboard-card.border-warning .text-muted a { color: var(--popup-warning-text) !important; }
+
+
+.bg-primary-light { background-color: #e7f3fe; }
+.border-primary { border-color: var(--primary-color) !important; }
+
+#purchaseModal .modal-body strong { color: var(--primary-color); }
+#purchaseModal .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.25);
+}
+
+/* Scroll to Top Button */
+#scrollToTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 90px; /* Positioned above the chat button */
+    right: 30px;
+    z-index: 1044;
+    border: none;
+    outline: none;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 50%;
+    font-size: 18px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, opacity 0.3s, transform 0.2s;
+}
+#scrollToTopBtn:hover {
+    background-color: #10185E;
+    transform: scale(1.1);
+}
+
+
+/* Theme Enhancements */
+.dashboard-card:hover {
+    border-left: 4px solid var(--primary-color);
+    transition: border-left 0.3s ease-in-out;
+}
+
+section {
+    padding-top: 0.5rem; /* Further reduced section padding */
+    padding-bottom: 0.5rem; /* Further reduced section padding */
+}
+.hero { padding: 2rem 15px; } /* Kept hero slightly larger */
+.benefits { padding: 1.5rem 15px; } /* Increased padding from 0.5 to 1.5 */
+.site-footer { padding: 2rem 15px; } /* Footer can remain larger */
+
+@media (min-width: 992px) {
+    .cta .container-fluid.px-lg-5 {
+        padding-left: 30px !important;
+        padding-right: 30px !important;
+    }
+    .cta-content-box {
+         margin-left: 30px; /* Explicit margin for large screens */
+         margin-right: 30px;
+    }
+}
+
+/* Fix for card title color on specific backgrounds */
+.ticket-card-page.plan-starter-card .ticket-card-header { background: linear-gradient(135deg, var(--color-starter), #29b6f6); color: var(--text-light); }
+.ticket-card-page.plan-starter-card .ticket-title,
+.ticket-card-page.plan-starter-card .ticket-description-preview { color: var(--text-light) !important; }
+.ticket-card-page.plan-starter-card .ticket-tag { background-color: rgba(0,0,0,0.15); color: var(--text-light); border: 1px solid rgba(0,0,0,0.2); }
+
+.ticket-card-page.plan-elite-card .ticket-card-header { background: linear-gradient(135deg, var(--color-elite), #8e24aa); color: var(--text-light); }
+.ticket-card-page.plan-elite-card .ticket-title,
+.ticket-card-page.plan-elite-card .ticket-description-preview { color: var(--text-light) !important; }
+.ticket-card-page.plan-elite-card .ticket-tag { background-color: rgba(255,255,255,0.2); color: var(--text-light); border: 1px solid rgba(255,255,255,0.3); }
+
+.ticket-card-page.plan-managed-card { border: 2px solid var(--color-managed); }
+.ticket-card-page.plan-managed-card .ticket-card-header { background: linear-gradient(135deg, var(--color-managed), #00897b); color: var(--text-light); border-bottom: 3px solid var(--accent-color-yellow); }
+.ticket-card-page.plan-managed-card .ticket-title { font-size: 1.7rem; color: var(--text-light) !important; }
+.ticket-card-page.plan-managed-card .ticket-description-preview { color: var(--text-light) !important; font-size: 0.9rem; }
+.ticket-card-page.plan-managed-card .ticket-tag { background-color: var(--accent-color-yellow); color: var(--primary-color); font-weight: bold; }
+
+
+.ticket-card-page.plan-default-card .ticket-card-header { background-color: var(--primary-color); color: var(--text-light); }
+.ticket-card-page.plan-default-card .ticket-title,
+.ticket-card-page.plan-default-card .ticket-description-preview { color: var(--text-light) !important; }
+.ticket-card-page.plan-default-card .ticket-tag { background-color: rgba(255,255,255,0.2); color: var(--text-light); border: 1px solid rgba(255,255,255,0.3); }
+
+
+.ticket-card-homepage.plan-gold-card .ticket-description-preview,
+.ticket-card-page.plan-gold-card .ticket-description-preview { color: var(--primary-color) !important; }
+
+.ticket-card-homepage.plan-silver-card .ticket-description-preview,
+.ticket-card-page.plan-silver-card .ticket-description-preview { color: var(--text-dark) !important; }
+
+.ticket-card-homepage.plan-bronze-card .ticket-description-preview,
+.ticket-card-page.plan-bronze-card .ticket-description-preview { color: var(--text-light) !important; }
+
+.ticket-card-homepage.plan-platinum-card .ticket-description-preview,
+.ticket-card-page.plan-platinum-card .ticket-description-preview { color: var(--text-light) !important; }
+
+.ticket-card-header .ticket-description-preview {
+    color: var(--text-muted-light); /* Default for other themes, overridden by specific styles */
+}
+
+
+/* --- Sidebar Styles from sidebar.css --- */
+.main-wrapper {
+    display: flex;
+    min-height: calc(100vh - 56px); /* Adjust 56px based on your navbar height */
+}
+
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background-color: #fff; /* Sidebar background */
+    border-right: 1px solid #e0e0e0; /* Sidebar border */
+    transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+    position: sticky; /* Stick to top */
+    top: 56px; /* Align below the sticky navbar */
+    height: calc(100vh - 56px); /* Full height minus navbar */
+    overflow-y: auto; /* Enable scrolling if content overflows */
+    z-index: 1020; /* Below navbar (1030) */
+}
+
+.sidebar .sidebar-sticky {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .nav-link {
+    font-weight: 500;
+    color: #343a40; /* Darker text */
+    padding: 0.75rem 1.25rem; /* Adjust padding */
+    display: flex;
+    align-items: center;
+    border-left: 3px solid transparent; /* Indicator for active link */
+    transition: background-color 0.2s ease, color 0.2s ease, border-left-color 0.2s ease;
+}
+
+.sidebar .nav-link .fa-fw {
+    width: 1.25em; /* Ensure icons align */
+    margin-right: 0.75rem !important; /* Override default mr-2 if needed */
+    text-align: center;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #f8f9fa; /* Light hover background */
+    color: var(--primary-color);
+}
+
+.sidebar .nav-link.active {
+    color: var(--primary-color);
+    font-weight: 600;
+    background-color: #e7f3fe; /* Light blue background for active */
+    border-left-color: var(--primary-color); /* Primary color border */
+}
+
+.sidebar .nav-link.active .fa-fw {
+    color: var(--primary-color);
+}
+
+.nav-heading {
+    padding: 0.5rem 1.25rem 0.25rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--text-muted); /* Muted color for heading */
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1;
+    transition: margin-left 0.3s ease-in-out;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    background-color: var(--secondary-color); /* Match body background */
+    padding: 1rem 15px; /* Default padding */
+}
+
+
+/* Responsive Sidebar (Offcanvas for small screens) */
+@media (max-width: 991.98px) { /* lg breakpoint */
+    .main-wrapper {
+        overflow-x: hidden; /* Prevent scrollbars when sidebar is offcanvas */
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 56px; /* Below navbar */
+        bottom: 0;
+        left: -240px; /* Start offscreen */
+        width: 240px;
+        margin-left: 0;
+        transition: left 0.3s ease-in-out;
+        border-right: 1px solid #dee2e6;
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15);
+        z-index: 1040; /* Above main content, below potential modals */
+    }
+
+    .sidebar.show {
+        left: 0; /* Slide in */
+    }
+
+    /* Main content should not be pushed */
+    .main-content {
+        margin-left: 0 !important;
+        padding-left: 15px; /* Add padding when sidebar might be shown/hidden */
+        padding-right: 15px;
+    }
+    /* Ensure containers within also have padding */
+    .main-content > .container, .main-content > .container-fluid {
+         padding-left: 10px; /* Adjust container padding */
+         padding-right: 10px;
+    }
+
+
+     /* Add an overlay */
+    .sidebar-overlay {
+        position: fixed;
+        top: 56px; /* Match sidebar top */
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 56px);
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1035; /* Below sidebar, above content */
+        display: none; /* Hidden by default */
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+        opacity: 1;
+    }
+}
+
+@media (min-width: 992px) { /* lg and up */
+     /* Ensure main content has no extra margin when sidebar is visible */
+    .main-content {
+        margin-left: 0; /* Sidebar is part of the flex layout */
+    }
+     .sidebar {
+        margin-left: 0; /* Ensure it's visible */
+    }
+}
+
+/* Admin Chat Dashboard Specific Styles */
+.admin-chat-dashboard .chat-list-container {
+    max-height: calc(100vh - 300px); /* Adjust based on overall layout */
+    min-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background-color: #fdfdfd;
+    padding: 0;
+    box-sizing: border-box;
+}
+.admin-chat-dashboard .list-group-item.chat-list-item {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #eee;
+}
+.admin-chat-dashboard .list-group-item.chat-list-item:last-child { border-bottom: none; }
+.admin-chat-dashboard .list-group-item.chat-list-item:hover { background-color: #f0f0f0; }
+.admin-chat-dashboard .list-group-item.chat-list-item.active-chat-item {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-light);
+}
+.admin-chat-dashboard .list-group-item.chat-list-item.active-chat-item small,
+.admin-chat-dashboard .list-group-item.chat-list-item.active-chat-item .chat-preview-message {
+    color: var(--text-muted-light) !important;
+}
+
+.admin-chat-dashboard .chat-preview-message {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    display: block;
+}
+.admin-chat-dashboard .list-group-item .btn-sm {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+}
+.admin-chat-dashboard .chat-item-main {
+    flex-grow: 1;
+    margin-right: 10px;
+    overflow: hidden;
+}
+.admin-chat-dashboard .chat-item-actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+.admin-chat-dashboard .chat-item-actions .btn { margin-left: 5px; }
+
+/* Ensure popover or custom alerts are visible above chat modal if needed */
+.bs-popover-auto[x-placement^=bottom], .bs-popover-bottom { z-index: 1060; }
+/* .fixed-top-message-container { z-index: 1060; } */ /* This can cause issues if chat modal z-index is also high */
+
+/* --- Live Chat Styles from live_chat.css --- */
+#liveChatBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    background-color: var(--accent-color-green); /* Professional green */
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: none; /* Initially hidden, shown by JS on scroll */
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    cursor: pointer;
+    z-index: 1045;
+    border: none;
+    transition: background-color 0.3s, transform 0.2s ease-out;
+}
+#liveChatBtn:hover {
+    background-color: #388E3C; /* Darker green */
+    transform: scale(1.1);
+}
+#liveChatBtn .fa-comments {
+    line-height: 1;
+}
+#liveChatBtn .badge-notification {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    padding: 0.3em 0.6em; /* Slightly more padding for better visibility */
+    font-size: 0.75rem; /* Slightly larger font for the badge number */
+    font-weight: bold;
+    line-height: 1;
+    background-color: #dc3545; /* Standard Bootstrap danger red */
+    color: white;
+    border-radius: 50%;
+    border: 2px solid white; /* Makes the badge stand out more */
+    min-width: 20px; /* Ensures even single digits have some space */
+    text-align: center;
+}
+
+
+/* Chat Modal Container */
+.chat-modal-container {
+    position: fixed;
+    bottom: 90px; /* Space for chat button below */
+    right: 30px;
+    width: 370px; /* Default width */
+    height: 480px; /* Fixed overall height */
+    max-height: calc(100vh - 100px); /* Max height relative to viewport */
+    display: none; /* Controlled by JS */
+    flex-direction: column;
+    background: var(--card-bg-light);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 1050;
+    box-sizing: border-box;
+}
+.chat-modal-container.show {
+    display: flex !important;
+}
+
+/* Chat Modal Header */
+.chat-modal-header {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+.chat-modal-header h5 {
+    margin: 0;
+    font-size: 1.0rem;
+    font-weight: 500;
+}
+.chat-modal-close-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.6rem;
+    line-height: 1;
+    opacity: 0.8;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+}
+.chat-modal-close-btn:hover {
+    opacity: 1;
+}
+
+/* Chat Modal Body (Parent for Log and Input Area) */
+.chat-modal-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Padding removed, applied to children */
+    box-sizing: border-box;
+    background-color: #f9f9f9;
+}
+
+/* Initial View Styling inside Chat Modal Body */
+#chatInitialView, #chatLoginPromptView {
+    padding: 20px 15px;
+    text-align: center;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+#chatInitialView p, #chatLoginPromptView p {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+#chatInitialView .form-group, #chatLoginPromptView .form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+    width: 100%;
+    max-width: 300px;
+}
+#chatInitialView label, #chatLoginPromptView label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    display: block;
+}
+#chatInitialView .chat-message-input-field, /* Re-used class, ensure consistency */
+#chatLoginPromptView .chat-message-input-field {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    margin-bottom: 0.5rem;
+}
+#chatInitialView .chat-message-input-field:focus,
+#chatLoginPromptView .chat-message-input-field:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.1rem rgba(var(--primary-color-rgb), 0.25);
+}
+
+#chatInitialView .chat-send-btn, /* Re-used class */
+#chatLoginPromptView .chat-send-btn {
+    padding: 10px 15px;
+    background: var(--accent-color-green);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    width: 100%;
+    max-width: 300px;
+}
+#chatInitialView .chat-send-btn:hover,
+#chatLoginPromptView .chat-send-btn:hover {
+    background: #388E3C;
+}
+#chatInitialView .login-prompt-link,
+#chatLoginPromptView .login-prompt-link {
+    color: var(--primary-color);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+/* Active Chat View */
+#chatActiveView {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Chat Log Container (Scrollable Area for Messages) */
+.chat-log-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background-color: #ffffff; /* Match chat-messages example */
+}
+
+/* Chat Input Area (Fixed at the bottom) */
+.chat-input-area {
+    padding: 10px 12px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 8px;
+    background: #f9f9f9; /* Match chat-input example */
+    flex-shrink: 0;
+    box-sizing: border-box;
+    align-items: center;
+}
+.chat-message-input-field { /* This targets the input[type=text] */
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 20px; /* More rounded like modern chat apps */
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    line-height: 1.4;
+}
+.chat-message-input-field:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.1rem rgba(var(--primary-color-rgb), 0.25);
+}
+
+.chat-send-btn { /* This targets the button */
+    padding: 10px 15px;
+    background: var(--primary-color); /* Match example button */
+    color: white;
+    border: none;
+    border-radius: 20px; /* More rounded */
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.chat-send-btn:hover {
+    background: #10185E; /* Darker primary */
+}
+.chat-send-btn .fas {
+    margin-left: 5px;
+}
+
+/* Individual Message Styling */
+.chat-message {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    max-width: 80%;
+    box-sizing: border-box;
+    clear: both;
+}
+.chat-message p.chat-message-text {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 18px;
+    margin-bottom: 3px;
+    word-wrap: break-word;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.chat-message-sender {
+    font-weight: bold;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.chat-message-user {
+    align-items: flex-end;
+    align-self: flex-end;
+}
+.chat-message-user p.chat-message-text {
+    background-color: var(--primary-color); /* Example user message color */
+    color: var(--text-light);
+    border-bottom-right-radius: 5px;
+}
+.chat-message-user .chat-message-sender { text-align: right; }
+
+.chat-message-other {
+    align-items: flex-start;
+    align-self: flex-start;
+}
+.chat-message-other p.chat-message-text {
+    background-color: #e9ecef; /* Example other message color */
+    color: var(--text-dark);
+    border-bottom-left-radius: 5px;
+}
+.chat-message-other .chat-message-sender { text-align: left; }
+
+.chat-message-system {
+    align-self: center;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    margin-bottom: 12px;
+    width: 100%;
+}
+.chat-message-system p.chat-message-text {
+    background-color: transparent;
+    padding: 2px 5px;
+    border-radius: 0;
+    box-shadow: none;
+    font-style: italic;
+}
+
+.chat-message-time {
+    font-size: 0.65rem;
+    color: #999;
+    margin-top: 1px;
+    padding: 0 12px;
+}
+.chat-message-user .chat-message-time { align-self: flex-end; }
+.chat-message-other .chat-message-time { align-self: flex-start; }
+
+/* Responsive adjustments for chat modal */
+@media (max-width: 575.98px) { /* Changed from 480px to Bootstrap's sm breakpoint */
+    .chat-modal-container {
+        width: calc(100% - 20px); /* Leave 10px margin on each side */
+        height: 75vh; /* Use viewport height */
+        max-height: 450px; /* Max height for small screens */
+        bottom: 10px;
+        right: 10px;
+        left: auto; /* Not fixed to left edge on small screens */
+        border-radius: 8px;
+    }
+    .chat-modal-header h5 { font-size: 0.9rem; }
+    .chat-message p.chat-message-text { font-size: 0.85rem; padding: 7px 12px; }
+    .chat-message-input-field, .chat-send-btn { font-size: 0.85rem; padding: 9px 12px; }
+}
+
+
+/* Admin Chat Interface (within admin dashboard) */
+.chat-modal-like-admin {
+    height: 480px; /* Match user modal for consistency */
+    max-height: calc(100vh - 250px); /* Can be adjusted */
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    box-sizing: border-box;
+    background-color: var(--card-bg-light); /* Consistent background */
+}
+.chat-modal-like-admin .chat-modal-header {
+     border-top-left-radius: 7px;
+     border-top-right-radius: 7px;
+}
+.chat-modal-like-admin .chat-modal-body {
+    background-color: #f9f9f9; /* Match user modal body */
+}
+.chat-modal-like-admin .chat-log-container {
+    background-color: #ffffff; /* Match user modal log */
+}
+.chat-modal-like-admin .chat-input-area {
+    background: #f9f9f9; /* Match user modal input area */
+}
+
+#adminNoChatSelectedMessage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--text-muted);
+    background-color: var(--card-bg-light);
+    border-radius: 8px;
+}
+/* Ensure admin chat close button is distinct */
+#adminCloseCurrentChatInterfaceBtn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.4rem;
+    line-height: 1;
+    opacity: 0.8;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    margin-left: auto; /* Pushes it to the right */
+}
+#adminCloseCurrentChatInterfaceBtn:hover {
+    opacity: 1;
+}
